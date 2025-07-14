@@ -1,0 +1,19 @@
+Metadata-Version: 2.4
+Name: LumInstruments
+Version: 0.1.0
+Summary: Python library for controlling Lumentum lab instruments
+Author-email: Mohamed Amine Bessrour <mohamedamine.bessrour@lumentum.com>
+License: Proprietary - Internal Use Only
+Project-URL: Homepage, https://github.com/lite-dv/LumInstruments
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: comms_library@ git+https://github.com/lite-dv/comms_library.git@main
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"
+Requires-Dist: flake8>=6.0.0; extra == "dev"
+Requires-Dist: mypy>=1.0.0; extra == "dev"
+Requires-Dist: isort>=5.10.0; extra == "dev"
+Requires-Dist: pre-commit>=3.0.0; extra == "dev"
+Dynamic: license-file

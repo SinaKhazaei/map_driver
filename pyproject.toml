@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "LumInstruments"
+version = "0.1.0"
+description = "Python library for controlling Lumentum lab instruments"
+authors = [{ name = "Mohamed Amine Bessrour", email = "mohamedamine.bessrour@lumentum.com" }]
+readme = { file = "README.md", content-type = "text/markdown" }
+license = { text = "Proprietary - Internal Use Only" }
+requires-python = ">=3.11"
+dependencies = [
+    "comms_library @ git+https://github.com/lite-dv/comms_library.git@main"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "isort>=5.10.0",
+    "pre-commit>=3.0.0"
+]
+
+[project.scripts]
+# luminstrum = "LumInstruments.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lite-dv/LumInstruments"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["LumInstruments*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
