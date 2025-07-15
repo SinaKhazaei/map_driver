@@ -1,3 +1,9 @@
-# src/LumInstruments/__init__.py
+from .core import *
+from .comms import *
+from .instruments import *
 
-# Top-level package init
+__all__ = [
+    "core",
+    "comms",
+    "instruments"
+]
