@@ -193,3 +193,32 @@ class MapChassisInterface(InstrumentBase):
             "Serial": parts[2] if len(parts) > 2 else "",
             "Firmware": parts[3] if len(parts) > 3 else "",
         }
+    
+    def send_scpi(self, command: str, clear_status: bool = True) -> None:
+        """
+        Send a SCPI command to the cassette.
+
+        Args:
+            command (str): The SCPI command string to send.
+            clear_status (bool): If True, flush and clear status before sending. Defaults to True.
+        """
+        if clear_status:
+            self.comm.flush()
+        self.send(command)
+        
+    def send_with_opc(self, command: str, clear_status: bool = True, timeout_sec: float = 10.0) -> None:
+        """
+        Send a command and wait for completion (OPC), checking for busy state and errors.
+
+        Args:
+            command (str): The SCPI command to send.
+            clear_status (bool): If True, flush and clear status before sending. Defaults to True.
+            timeout_sec (float): Timeout in seconds for busy polling. Defaults to 10.0.
+        """
+        if clear_status:
+            self.send_scpi("*CLS", clear_status=True)
+
+        self.check_busy(timeout_sec)
+        self.send_scpi(command, clear_status=True)
+        self.check_busy(timeout_sec)
+        self.check_errors()
