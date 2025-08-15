@@ -5,6 +5,7 @@ from LumInstruments.comms.comm_interface import CommInterface
 from LumInstruments.comms.gpib_adapter import GpibAdapter
 from LumInstruments.comms.socket_adapter import TcpSocketAdapter
 from LumInstruments.comms.simulated_adapter import SimulatedAdapter
+from LumInstruments.comms.snmp_adapter import SnmpAdapter
 
 
 class CommFactory:
@@ -21,6 +22,8 @@ class CommFactory:
         "lan": "tcp",
         "lxi": "tcp",
         "visa": "gpib",
+        "snmpv1": "snmp",
+        "snmpv2": "snmp",
     }
     
     @staticmethod
@@ -54,7 +57,7 @@ class CommFactory:
         try:
             if resolved == "tcp":
                 if isinstance(address, str) and ":" in address:
-                    ip, port = address.split(":")
+                    ip, port = address.strip().split(":")
                 elif "ip" in kwargs and "port" in kwargs:
                     ip = kwargs.pop("ip")
                     port = kwargs.pop("port")
@@ -68,6 +71,19 @@ class CommFactory:
                     raise ValueError("GPIB requires 'gpib_address' in kwargs.")
                 board_number = kwargs.get("board_number", 0)
                 return GpibAdapter(gpib_address=int(gpib_address), board_number=board_number)
+            
+            elif resolved == "snmp":
+                if not address:
+                    raise ValueError("SNMP requires an IP address string.")
+                if ":" in address:
+                    ip, port = address.strip().split(":")
+                    port = int(port)
+                else:
+                    ip = address
+                    port = kwargs.pop("port", 161)
+                community = kwargs.pop("community", "public")
+                version = kwargs.pop("version", 1)
+                return SnmpAdapter(ip=ip.strip(), community=community, port=port, version=version)
 
             elif resolved == "sim":
                 return SimulatedAdapter(**kwargs)

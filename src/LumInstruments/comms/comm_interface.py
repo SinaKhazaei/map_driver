@@ -1,6 +1,7 @@
 # src/LumInstruments/comms/comm_interface.py
 
 from abc import ABC, abstractmethod
+from typing import Union
 
 class CommInterface(ABC):
     """
@@ -31,15 +32,17 @@ class CommInterface(ABC):
         pass
 
     @abstractmethod
-    def write(self, cmd: str) -> None:
+    def write(self, cmd: Union[str, tuple[str, int]]) -> None:
         """
         Send a command to the instrument.
 
+        For SNMP interfaces, cmd should be a (oid, value) tuple.
+
         Args:
-            cmd (str): The command string to send.
+            cmd (str | tuple): The command string or SNMP (oid, int) tuple.
 
         Raises:
-            Exception: If the command cannot be sent.
+            Exception: If the command cannot be sent or is unsupported.
         """
         pass
 

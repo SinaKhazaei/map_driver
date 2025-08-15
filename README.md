@@ -1,5 +1,5 @@
 
-# Lumentum Instruments Python Drivers
+# LumInstruments Python Drivers
 
 ## Notes and Acknowledgments
 

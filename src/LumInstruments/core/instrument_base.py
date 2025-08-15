@@ -1,7 +1,7 @@
 # src/LumInstruments/core/instrument_base.py
 
 from abc import ABC, abstractmethod
-from typing import Optional, Dict
+from typing import Optional, Dict, Union
 from LumInstruments.comms.comm_interface import CommInterface
 from LumInstruments.comms.comm_factory import CommFactory
 
@@ -15,7 +15,7 @@ class InstrumentBase(ABC):
     device-specific initialization and metadata.
     """
 
-    supported_interfaces: set[str] = {"tcp", "gpib", "sim"}
+    supported_interfaces: set[str] = {"tcp", "gpib", "snmp","sim"}
     MAX_BYTES: int = 1024
     comm: CommInterface
     _instrument_data: Dict[str, str]
@@ -63,12 +63,12 @@ class InstrumentBase(ABC):
         """
         return self.comm.is_connected()
 
-    def send(self, command: str) -> None:
+    def send(self, command: Union[str, tuple[str, int]]) -> None:
         """
         Send a command to the instrument.
 
         Args:
-            command (str): The command string to send.
+            command (str | tuple): The command string or SNMP (oid, int) tuple.
         """
         self.comm.write(command)
 
@@ -125,7 +125,8 @@ class InstrumentBase(ABC):
         Destructor to ensure the instrument connection is closed when the object is deleted.
         """
         try:
-            self.dispose()
+            if self.is_connected():
+                self.dispose()
         except Exception:
             pass
 
