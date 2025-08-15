@@ -11,7 +11,6 @@ readme = { file = "README.md", content-type = "text/markdown" }
 license = { text = "Proprietary - Internal Use Only" }
 requires-python = ">=3.11"
 dependencies = [
-    "comms_library @ git+https://github.com/lite-dv/comms_library.git@main"
 ]
 
 [project.optional-dependencies]
