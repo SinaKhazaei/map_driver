@@ -83,7 +83,7 @@ class SimulatedAdapter(CommInterface):
         response_func: Optional[Callable[[str], str]] = None,
         *,
         # Simple bitmask model configuration
-        initial_status_mask: int = 0,
+        initial_status_mask: int = 0xFF,
         mask_width: int = 8,
         # Identifiers for the three-step pattern + status query
         oids: Optional[Mapping[str, str]] = None,
