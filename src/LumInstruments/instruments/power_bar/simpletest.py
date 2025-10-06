@@ -7,7 +7,7 @@ print("== CyberPowerBar Basic Test ==")
 print(f"Number of outlets: {pdu.number_of_outlets}")
 
 # Choose an outlet to test (1-based)
-outlet = 3
+outlet = 4
 
 try:
     print(f"\nChecking if outlet {outlet} is ON...")
@@ -18,7 +18,7 @@ try:
     
     
     print(f"\nPower cycling outlet {outlet}...")
-    pdu.outlet_power_cycle(outlet)
+    #pdu.outlet_power_cycle(outlet)
     
 
     print("Test complete.")

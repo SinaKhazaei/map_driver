@@ -142,9 +142,23 @@ class CyberPowerBar(PowerBarBase):
         outlet_mask: int = self._outlet_to_mask(outlet)
 
         response: str = self.query(self._status_query_oid)
+        
+        s = response
+        if isinstance(s, (bytes, bytearray)):
+            s = s.decode("ascii", errors="ignore")
+        else:
+            s = str(s)
+        s = s.strip()
+
+        if s.startswith("b'") and s.endswith("'"):
+            s = s[2:-1]
+
         try:
-            value: int = int(response.strip(), 2)
-        except ValueError:
+            if s and all(ch in "01" for ch in s):
+                value = int(s, 2)
+            else:
+                value = int(s, 10)
+        except Exception:
             raise RuntimeError(f"Unexpected response to status query: {response}")
 
         return (value & outlet_mask) != 0
