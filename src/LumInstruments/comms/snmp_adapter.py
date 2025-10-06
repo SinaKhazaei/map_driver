@@ -17,7 +17,7 @@ class SnmpAdapter(CommInterface):
     def __init__(
         self,
         ip: str,
-        community: str = "public",
+        community: str = "private",
         port: int = 161,
         version: int = 1,
     ) -> None:
@@ -26,7 +26,7 @@ class SnmpAdapter(CommInterface):
 
         Args:
             ip (str): IP address of the SNMP device.
-            community (str, optional): SNMP community string. Defaults to 'public'.
+            community (str, optional): SNMP community string. Defaults to 'private'.
             port (int, optional): SNMP UDP port. Defaults to 161.
             version (int, optional): SNMP version (1 or 2). Defaults to 1.
         """
@@ -57,7 +57,7 @@ class SnmpAdapter(CommInterface):
         """
         if isinstance(command, tuple) and len(command) == 2:
             oid, value = command
-            self.handler.set(oid, value)
+            self.handler.set(oid, int(value))
         else:
             raise TypeError("SNMP write() expects a (oid, int) tuple.")
 

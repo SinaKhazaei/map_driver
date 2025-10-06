@@ -81,7 +81,7 @@ class CommFactory:
                 else:
                     ip = address
                     port = kwargs.pop("port", 161)
-                community = kwargs.pop("community", "public")
+                community = kwargs.pop("community", "private")
                 version = kwargs.pop("version", 1)
                 return SnmpAdapter(ip=ip.strip(), community=community, port=port, version=version)
 

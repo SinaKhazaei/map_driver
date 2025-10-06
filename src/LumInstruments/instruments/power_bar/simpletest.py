@@ -1,7 +1,7 @@
 from cyberpower_bar import CyberPowerBar
 
 # Instantiate using SNMP interface and known IP address
-pdu = CyberPowerBar("snmp", "10.13.35.46", community="private")
+pdu = CyberPowerBar("snmp", "10.13.35.46", community="private", version=1)
 
 print("== CyberPowerBar Basic Test ==")
 print(f"Number of outlets: {pdu.number_of_outlets}")
