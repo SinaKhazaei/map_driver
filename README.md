@@ -13,7 +13,7 @@ This project provides a unified Python interface for controlling Lumentum labora
 
 ### Requirements
 
-- **Minimum Python version:** 3.11
+- **Minimum Python version:** 3.13
 
 ### Dependencies
 
